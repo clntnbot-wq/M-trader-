@@ -1,0 +1,4 @@
+<!-- Key differences from original: -->
+<!-- WIN: Resets stake to Base Amount, recovery_mode to FALSE, loss_count to 0 -->
+<!-- LOSS: Increments loss_count, applies Martingale formula to Current Stake, enables recovery_mode -->
+<!-- Current Stake = Base Amount × (2 ^ loss_count) -->
