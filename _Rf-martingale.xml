@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<strategy>
+    <name>Martingale Strategy</name>
+    <description>Martingale betting system with loss recovery</description>
+    
+    <logic>
+        <on_win>
+            <action>Reset stake to Base Amount</action>
+            <action>Set recovery_mode to FALSE</action>
+            <action>Set loss_count to 0</action>
+        </on_win>
+        
+        <on_loss>
+            <action>Increment loss_count</action>
+            <action>Apply Martingale formula to Current Stake</action>
+            <action>Enable recovery_mode</action>
+            <formula>Current Stake = Base Amount × (2 ^ loss_count)</formula>
+        </on_loss>
+    </logic>
+    
+    <parameters>
+        <base_amount>Base Amount</base_amount>
+        <current_stake>Current Stake</current_stake>
+        <loss_count>Loss Count</loss_count>
+        <recovery_mode>Recovery Mode</recovery_mode>
+    </parameters>
+</strategy>
